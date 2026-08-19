@@ -18,29 +18,44 @@ public class Util {
         IO.println(centrar(titulo.toUpperCase(), largo));
         linea(largo);
     }
-    public static int leer_num (String msj) {
-        int num = 0;
+
+    public static int leerNumeroEntero(String msj) {
+        int numero = 0;
         while (true) {
             try {
-                num = Integer.parseInt(IO.readln(msj+": "));
-                return num;
+                numero = Integer.parseInt(IO.readln(msj + ": "));
+                return numero;
             } catch (Exception e) {
-                IO.println("Debe de escribir un numero entero...");
+                IO.println("Debe escribir un numero entero ok.");
             }
         }
     }
-    public static float leer_float(String msj) {
-        float num = 0f;
+
+    public static double leerNumeroDecimal(String msj) {
+        double numero = 0;
         while (true) {
             try {
-                num = Float.parseFloat(IO.readln(msj+": "));
-                return num;
+                numero = Double.parseDouble(IO.readln(msj + ": "));
+                return numero;
             } catch (Exception e) {
-                IO.println("Debe de escribir un numero...");
+                IO.println("Debe escribir un numero ok.");
             }
         }
     }
-    public static int suma(int ...nums) {
-        return Arrays.stream(nums).sum();
+
+    public static int calcularSuma(int... numeros) {
+        return Arrays.stream(numeros).sum();
+    }
+
+    public static String leerTexto(String msj, String aviso) {
+        String texto = "";
+        while (true) {
+            texto = IO.readln(msj + ": ");
+            if (!texto.trim().equals("")) {
+                return texto.trim();
+            } else {
+                IO.println(String.format("Debe escribir %s", aviso));
+            }
+        }
     }
 }
