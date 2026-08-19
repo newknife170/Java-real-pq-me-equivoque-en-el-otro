@@ -24,13 +24,16 @@ public class Ciudades {
             ciudad = Util.leerTexto("ingresa la "+ avisos.get(i) +" ciudad", "una ciudad");
             ciudades.add(ciudad);
         }
-        Util.encabezado("mostrar la lista de las ciudades", 80);
+        verciudades(ciudades, "mostrar lista de las ciudades", 80);
+        
+        var ciudadesasc = ciudades.stream().sorted().toList();
+        verciudades(ciudadesasc, "mostrar lista de las ciudades ascendente", 80);
+        
+        var ciudadesdesc = ciudades.stream().sorted(Comparator.reverseOrder()).toList();
+        verciudades(ciudadesdesc, "mostrar lista de las ciudades descendente", 80);
+    }
+    public static void verciudades(List<String> ciudades, String titulo, int largo) {
+        Util.encabezado(titulo, largo);
         ciudades.stream().forEach((ciudade) -> IO.println("la ciudad es "+ ciudade.toUpperCase()));
-        
-        Util.encabezado("mostrar la lista de las ciudades ascendente", 80);
-        ciudades.stream().sorted().forEach((ciudade) -> IO.println("la ciudad es "+ ciudade.toUpperCase()));
-        
-        Util.encabezado("mostrar la lista de las ciudades descendente", 80);
-        ciudades.stream().sorted(Comparator.reverseOrder()).forEach((ciudade) -> IO.println("la ciudad es "+ ciudade.toUpperCase()));
     }
 }
